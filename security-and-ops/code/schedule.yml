@@ -1,0 +1,37 @@
+# Excerpt from config/schedule.yml (Piccolo). Shared for portfolio review; see NOTICE.md.
+
+clocking_out:
+  cron: '0 22 * * *'
+  class: 'ClockOutAllUsersJob'
+  queue: default
+  description: 'This clocks out every user at 10pm, every day of the week'
+
+generate_workday:
+  cron: '0 4 * * *'
+  class: 'CreateWorkdayJob'
+  queue: default
+  description: 'This adds a work duration for every user at 4am, every day of the week'
+
+quickbooks_token_keepalive:
+  cron: '0 1 * * *'
+  class: 'QuickbooksTokenKeepaliveJob'
+  queue: quickbooks
+  description: 'Refreshes the QuickBooks tokens so they never expire from disuse, and emails admins if QuickBooks needs reconnecting'
+
+quickbooks_reference_data:
+  cron: '15 1 * * *'
+  class: 'QuickbooksReferenceDataJob'
+  queue: quickbooks
+  description: 'Pulls the QuickBooks items so newly added ones can be invoiced'
+
+quickbooks_customer_balances:
+  cron: '30 * * * *'
+  class: 'QuickbooksCustomerBalancesJob'
+  queue: quickbooks
+  description: 'Saves each customer’s outstanding QuickBooks balance on their contact, for sorting and the balances widget'
+
+capture_query_stats:
+  cron: '*/5 * * * *'
+  class: 'CaptureQueryStatsJob'
+  queue: default
+  description: 'Snapshots pg_stat_statements into pghero_query_stats so PgHero can chart query timing over time'

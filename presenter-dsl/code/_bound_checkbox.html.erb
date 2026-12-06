@@ -1,0 +1,27 @@
+<%# Excerpt from app/views/application/fields/_bound_checkbox.html.erb (Piccolo). Shared for portfolio review; see NOTICE.md. %>
+<%# locals: (record:, field:, method_name: nil, disabled: nil, options: {}) %>
+<% method_name ||= field.method_name %>
+<% additional_params ||= field.options[:additional_params] || {} %>
+<% disabled ||= field.options[:disabled] || options[:disabled] %>
+<% delay = field.options[:delay] || options[:delay] %>
+
+<% bool = record.send(method_name) %>
+
+<%= tag.div class: "bound-input-checkbox", data: {
+  controller: "bound-input",
+  bound_input_attribute_value: "#{method_name}",
+  bound_input_model_name_plural_value: "#{record.class.to_s.underscore.pluralize}",
+  bound_input_model_name_value: "#{record.class.to_s.underscore}",
+  bound_input_record_id_value: "#{record.id}",
+  bound_input_additional_params_value: (additional_params || {}).to_json,
+  bound_input_delay_value: delay
+} do %>
+  <%= tag.input type: "checkbox",
+                id: field_selector('bound-input-checkbox', record, additional: method_name),
+                checked: bool,
+                data: { bound_input_target: 'input', action: 'change->bound-input#handleChange' },
+                disabled: disabled.present? ? true : false %>
+  <%= tag.label class: "bound-input-checkbox__label",
+                style: disabled.present? ? 'cursor: not-allowed;' : '',
+                for: field_selector('bound-input-checkbox', record, additional: method_name) %>
+<% end %>

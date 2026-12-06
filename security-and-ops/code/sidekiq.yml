@@ -1,0 +1,8 @@
+# Excerpt from config/sidekiq.yml (Piccolo). Shared for portfolio review; see NOTICE.md.
+
+:concurrency: 10
+:queues:
+  - [ mailers, 2 ]
+  - [ quickbooks, 3 ]
+  - [ shipstation, 3 ]
+  - [ default, 1 ]
